@@ -1,0 +1,17 @@
+[package]
+name = "x16rs"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+cx16rs = ["dep:x16rs-sys"]
+
+[dependencies]
+hacash-x16rs = { path = "../../base/x16rs" }
+
+[target.'cfg(all(target_endian = "little", target_pointer_width = "64"))'.dependencies]
+x16rs-sys = { version = "=0.1.2", optional = true }
+
+[lints.rust]
+unsafe_code = "forbid"

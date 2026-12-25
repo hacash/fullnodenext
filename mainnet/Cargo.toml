@@ -1,0 +1,30 @@
+[package]
+name = "mainnet"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+cx16rs = ["x16rs/cx16rs"]
+execute = ["base/execute", "protocol/execute", "dep:engine", "engine/execute", "dep:hvm", "hvm/execute"]
+chain = ["execute", "dep:chain", "chain/execute", "dep:num-bigint"]
+node = ["chain", "dep:node", "node/execute", "txpool"]
+txpool = ["dep:txpool"]
+
+[dependencies]
+chain = { path = "../../kit/chain", optional = true }
+node = { path = "../../kit/node", optional = true }
+num-bigint = { version = "0.4", optional = true }
+base = { path = "../../protocol/base" }
+engine = { path = "../../kit/engine", optional = true }
+field = { path = "../../protocol/field" }
+hacash-params = { path = "../../protocol/hacash-params" }
+hvm = { path = "../../hvm", optional = true }
+protocol = { path = "../../protocol/protocol" }
+sys = { package = "hacash-sys", path = "../../base/sys" }
+txpool = { path = "../../kit/txpool", optional = true }
+vmwire = { path = "../../protocol/vmwire" }
+x16rs = { path = "../x16rs" }
+
+[lints.rust]
+unsafe_code = "forbid"

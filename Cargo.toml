@@ -1,0 +1,36 @@
+[package]
+name = "fullnode"
+version.workspace = true
+edition.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[workspace]
+resolver = "2"
+members = ["apps/worker", "apps/worker/gpu", "apps/supply-audit", "api", "mainnet", "miner", "x16rs"]
+
+[workspace.package]
+version = "1.5.0"
+edition = "2021"
+
+[features]
+default = ["redb"]
+leveldb = ["db/leveldb"]
+redb = ["db/redb"]
+cx16rs = ["mainnet/cx16rs"]
+
+[dependencies]
+engine = { path = "../kit/engine" }
+chain = { path = "../kit/chain", features = ["execute"] }
+node = { path = "../kit/node", features = ["execute"] }
+app = { path = "../kit/app" }
+db = { path = "../kit/db" }
+field = { path = "../protocol/field" }
+hacash-net = { path = "../kit/net" }
+sys = { path = "../protocol/sys" }
+mainnet = { path = "mainnet", features = ["node"] }
+miner = { path = "miner" }
+txpool = { path = "../kit/txpool" }
+fullnode-api = { path = "api" }
+server = { path = "../kit/server" }

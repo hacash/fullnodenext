@@ -1,0 +1,21 @@
+[package]
+name = "fullnode-api"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+miner = { path = "../miner" }
+base64 = "0.22"
+chain = { path = "../../kit/chain", features = ["execute"] }
+api = { path = "../../kit/api", features = ["hvm"] }
+server = { path = "../../kit/server" }
+node = { path = "../../kit/node", features = ["execute"] }
+base = { path = "../../protocol/base" }
+protocol = { path = "../../protocol/protocol" }
+field = { path = "../../protocol/field" }
+vmwire = { path = "../../protocol/vmwire" }
+sys = { path = "../../protocol/sys" }
+mainnet = { path = "../mainnet", features = ["node"] }
+serde_json = "1"
+sdk = { path = "../../protocol/sdk" }
+hacash-params = { path = "../../protocol/hacash-params" }
